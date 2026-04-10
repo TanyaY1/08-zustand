@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
-import { fetchNoteById } from '@/lib/api';
+import { getNoteById } from '@/lib/api';
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: {
+    id: string;
+  };
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const note = await fetchNoteById(id);
+  const note = await getNoteById(params.id);
 
   const title = `${note.title} | NoteHub`;
   const description = note.content.slice(0, 100);
@@ -18,8 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `https://notehub.com/notes/${id}`,
-      images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+      url: `https://notehub.app/notes/${params.id}`,
+      images: [
+        'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+      ],
     },
   };
 }

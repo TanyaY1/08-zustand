@@ -7,27 +7,29 @@ import './globals.css';
 
 const roboto = Roboto({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '700'],
   variable: '--font-roboto',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   title: 'NoteHub',
-  description: 'A simple app for creating, viewing and managing notes.',
+  description: 'Simple and efficient app for managing personal notes',
   openGraph: {
     title: 'NoteHub',
-    description: 'A simple app for creating, viewing and managing notes.',
-    url: 'https://notehub.com',
-    images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+    description: 'Simple and efficient app for managing personal notes',
+    url: 'https://notehub.app',
+    images: [
+      'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+    ],
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body className={roboto.variable}>

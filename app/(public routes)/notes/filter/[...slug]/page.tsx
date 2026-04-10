@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 
 type Props = {
-  params: Promise<{ slug: string[] }>;
+  params: {
+    slug: string[];
+  };
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const currentFilter = slug?.[0] ?? 'all';
+  const filter = params.slug?.join('/') || 'all';
 
-  const title = `Notes filter: ${currentFilter} | NoteHub`;
-  const description = `Browse notes in NoteHub filtered by ${currentFilter}.`;
+  const title = `Notes: ${filter} | NoteHub`;
+  const description = `Viewing notes filtered by ${filter}`;
 
   return {
     title,
@@ -17,8 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `https://notehub.com/notes/filter/${currentFilter}`,
-      images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+      url: `https://notehub.app/notes/filter/${filter}`,
+      images: [
+        'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+      ],
     },
   };
 }
