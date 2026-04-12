@@ -7,9 +7,7 @@ export const metadata: Metadata = {
     title: 'Page not found | NoteHub',
     description: 'This page does not exist',
     url: 'https://notehub.app/404',
-    images: [
-      'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
-    ],
+    images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
   },
 };
 

@@ -19,9 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: `https://notehub.app/notes/filter/${filter}`,
-      images: [
-        'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
-      ],
+      images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
     },
   };
+}
+
+export default function FilteredNotesPage() {
+  return <div>Filtered notes page</div>;
 }
