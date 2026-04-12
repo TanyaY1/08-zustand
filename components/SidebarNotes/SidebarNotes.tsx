@@ -1,25 +1,31 @@
-import Link from "next/link";
-import css from "./SidebarNotes.module.css";
+import Link from 'next/link';
+import css from './SidebarNotes.module.css';
 
 const tags = [
-  { label: "All notes", value: "all" },
-  { label: "Todo", value: "Todo" },
-  { label: "Work", value: "Work" },
-  { label: "Personal", value: "Personal" },
-  { label: "Meeting", value: "Meeting" },
-  { label: "Shopping", value: "Shopping" },
+  { label: 'All notes', value: 'all' },
+  { label: 'Todo', value: 'Todo' },
+  { label: 'Work', value: 'Work' },
+  { label: 'Personal', value: 'Personal' },
+  { label: 'Meeting', value: 'Meeting' },
+  { label: 'Shopping', value: 'Shopping' },
 ];
 
 export default function SidebarNotes() {
   return (
-    <ul className={css.menuList}>
-      {tags.map((tag) => (
-        <li key={tag.value} className={css.menuItem}>
-          <Link href={`/notes/filter/${tag.value}`} className={css.menuLink}>
-            {tag.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div>
+      <Link href="/notes/action/create" className={css.createLink}>
+        Create note +
+      </Link>
+
+      <ul className={css.menuList}>
+        {tags.map((tag) => (
+          <li key={tag.value} className={css.menuItem}>
+            <Link href={`/notes/filter/${tag.value}`} className={css.menuLink}>
+              {tag.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
