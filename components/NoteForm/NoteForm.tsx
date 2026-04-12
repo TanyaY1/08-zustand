@@ -1,18 +1,22 @@
 'use client';
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { useMutation } from '@tanstack/react-query';
 import { createNote } from '@/lib/api';
 import { useNoteStore } from '@/lib/store/noteStore';
+import { NoteDraft } from '@/types/note';
 import css from './NoteForm.module.css';
 
 export default function NoteForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
+
   const { draft, setDraft, clearDraft } = useNoteStore();
 
   const { mutate } = useMutation({
     mutationFn: createNote,
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['notes'] });
       clearDraft();
       router.back();
     },
@@ -20,24 +24,19 @@ export default function NoteForm() {
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
-  ) => {
+  ): void => {
     setDraft({
       ...draft,
       [event.target.name]: event.target.value,
     });
   };
 
-  const handleSubmit = (formData: FormData) => {
-    const values = Object.fromEntries(formData) as {
-      title: string;
-      content: string;
-      tag: string;
-    };
-
+  const handleSubmit = (formData: FormData): void => {
+    const values = Object.fromEntries(formData) as NoteDraft;
     mutate(values);
   };
 
-  const handleCancel = () => {
+  const handleCancel = (): void => {
     router.back();
   };
 
