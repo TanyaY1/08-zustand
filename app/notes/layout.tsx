@@ -1,16 +1,9 @@
-import css from './LayoutNotes.module.css';
+import type { ReactNode } from "react";
 
-export default function NotesLayout({
-  children,
-  sidebar,
-}: {
-  children: React.ReactNode;
-  sidebar: React.ReactNode;
-}) {
-  return (
-    <div className={css.container}>
-      <aside className={css.sidebar}>{sidebar}</aside>
-      <div className={css.notesWrapper}>{children}</div>
-    </div>
-  );
+interface Props {
+  children: ReactNode;
+}
+
+export default function NotesLayout({ children }: Props) {
+  return <>{children}</>;
 }
